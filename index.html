@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Join Wi-Fi</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #007aff;
+      --accent-hover: #0066d6;
+      --success: #34c759;
+      --warn-bg: #fff8e6;
+      --warn-border: #ffd666;
+      --warn-text: #8c5a00;
+      --pill-bg: #f2f2f7;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #98989d;
+        --border: #2c2c2e;
+        --accent: #0a84ff;
+        --accent-hover: #409cff;
+        --success: #30d158;
+        --warn-bg: #2c2310;
+        --warn-border: #6b5014;
+        --warn-text: #ffd666;
+        --pill-bg: #2c2c2e;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(0, 122, 255, 0.12);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .network-box {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ssid {
+      font-size: 20px;
+      font-weight: 700;
+      word-break: break-word;
+      letter-spacing: -0.01em;
+    }
+
+    .avoid-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    .avoid-banner svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary.copied {
+      background: var(--success);
+    }
+
+    .pw-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--pill-bg);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .pw-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
+
+    .steps {
+      margin: 22px 0 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .steps strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Setup generator styles */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    .url-out {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .byte-count {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .footer-link {
+      display: block;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon-wrap" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+        <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+        <line x1="12" y1="20" x2="12.01" y2="20" />
+      </svg>
+    </div>
+
+    <!-- Guest Wi-Fi View -->
+    <section id="wifi-view" class="hidden">
+      <h1 id="page-title">Join Wi-Fi</h1>
+      <p class="subtitle">Copy the password, then select the network in Settings.</p>
+
+      <div class="network-box">
+        <div class="label">Network Name</div>
+        <div class="ssid" id="ssid-text"></div>
+      </div>
+
+      <div id="avoid-box" class="avoid-banner hidden" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span id="avoid-text"></span>
+      </div>
+
+      <button id="copy-btn" class="btn-primary" type="button">
+        <svg id="copy-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span id="copy-btn-label">Copy Password</span>
+      </button>
+
+      <div id="pw-container" class="pw-row">
+        <span id="pw-display" class="pw-value">••••••••••••</span>
+        <button id="toggle-pw" class="btn-link" type="button">Show</button>
+      </div>
+
+      <ol class="steps">
+        <li><span>Tap <strong>Copy Password</strong> above.</span></li>
+        <li><span>Open <strong>Settings → Wi-Fi</strong> and select <strong id="step-ssid"></strong>.</span></li>
+        <li><span>Paste the password and tap <strong>Join</strong>.</span></li>
+      </ol>
+    </section>
+
+    <!-- Empty State (Direct visit with no NFC hash) -->
+    <section id="empty-view" class="hidden">
+      <h1>Wi-Fi NFC Card</h1>
+      <p class="subtitle">Tap an NFC Wi-Fi tag to view network details. No passwords are stored on this page.</p>
+      <a class="footer-link" href="#setup">Create an NFC tag URL →</a>
+    </section>
+
+    <!-- Local Tag URL Generator (#setup) -->
+    <section id="setup-view" class="hidden">
+      <h1>Create NFC Tag URL</h1>
+      <p class="subtitle">Runs 100% locally in your browser. Write the generated URL to your NTAG215.</p>
+
+      <div class="field">
+        <label for="in-host">Hosted Page URL</label>
+        <input id="in-host" type="url" placeholder="https://yourdomain.com/wifi/" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="in-ssid">Network Name (SSID)</label>
+        <input id="in-ssid" type="text" placeholder="e.g. HomeWiFi-5G" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="in-pass">Wi-Fi Password</label>
+        <input id="in-pass" type="text" placeholder="Wi-Fi password" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="in-avoid">Network to Avoid (optional)</label>
+        <input id="in-avoid" type="text" placeholder="e.g. HomeWiFi-2.4G" autocomplete="off" />
+      </div>
+
+      <button id="gen-copy-btn" class="btn-primary" type="button">Copy NFC Tag URL</button>
+
+      <div id="url-out" class="url-out"></div>
+      <div id="byte-count" class="byte-count"></div>
+      <a id="preview-link" class="footer-link hidden" href="#">Preview guest view →</a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const wifiView = document.getElementById("wifi-view");
+      const emptyView = document.getElementById("empty-view");
+      const setupView = document.getElementById("setup-view");
+
+      let currentPassword = "";
+      let pwVisible = false;
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try {
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            ok ? resolve() : reject(new Error("Copy failed"));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      function render() {
+        const rawHash = window.location.hash.replace(/^#/, "");
+        wifiView.classList.add("hidden");
+        emptyView.classList.add("hidden");
+        setupView.classList.add("hidden");
+
+        if (rawHash === "setup") {
+          setupView.classList.remove("hidden");
+          updateGenerator();
+          return;
+        }
+
+        const params = new URLSearchParams(rawHash);
+        const ssid = params.get("s") || "";
+        const pass = params.get("p") || "";
+        const avoid = params.get("avoid") || "";
+        const title = params.get("title") || "Join Wi-Fi";
+
+        if (!ssid) {
+          emptyView.classList.remove("hidden");
+          return;
+        }
+
+        currentPassword = pass;
+        pwVisible = false;
+
+        document.title = title;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("ssid-text").textContent = ssid;
+        document.getElementById("step-ssid").textContent = ssid;
+
+        const avoidBox = document.getElementById("avoid-box");
+        const avoidText = document.getElementById("avoid-text");
+        if (avoid) {
+          avoidText.textContent = "Make sure to pick " + ssid + " — not " + avoid + ".";
+          avoidBox.classList.remove("hidden");
+        } else {
+          avoidBox.classList.add("hidden");
+        }
+
+        const copyBtn = document.getElementById("copy-btn");
+        const pwContainer = document.getElementById("pw-container");
+        if (pass) {
+          copyBtn.classList.remove("hidden");
+          pwContainer.classList.remove("hidden");
+          document.getElementById("pw-display").textContent = "•".repeat(Math.min(Math.max(pass.length, 8), 16));
+          document.getElementById("toggle-pw").textContent = "Show";
+        } else {
+          copyBtn.classList.add("hidden");
+          pwContainer.classList.add("hidden");
+        }
+
+        wifiView.classList.remove("hidden");
+      }
+
+      document.getElementById("copy-btn").addEventListener("click", () => {
+        if (!currentPassword) return;
+        const btn = document.getElementById("copy-btn");
+        const label = document.getElementById("copy-btn-label");
+        copyText(currentPassword).then(() => {
+          btn.classList.add("copied");
+          label.textContent = "Password Copied!";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            label.textContent = "Copy Password";
+          }, 2200);
+        });
+      });
+
+      document.getElementById("toggle-pw").addEventListener("click", () => {
+        pwVisible = !pwVisible;
+        document.getElementById("pw-display").textContent = pwVisible
+          ? currentPassword
+          : "•".repeat(Math.min(Math.max(currentPassword.length, 8), 16));
+        document.getElementById("toggle-pw").textContent = pwVisible ? "Hide" : "Show";
+      });
+
+      const inHost = document.getElementById("in-host");
+      const inSsid = document.getElementById("in-ssid");
+      const inPass = document.getElementById("in-pass");
+      const inAvoid = document.getElementById("in-avoid");
+      const urlOut = document.getElementById("url-out");
+      const byteCount = document.getElementById("byte-count");
+      const previewLink = document.getElementById("preview-link");
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        inHost.value = window.location.origin + window.location.pathname;
+      }
+
+      function buildTagUrl() {
+        const fallbackBase =
+          window.location.protocol === "http:" || window.location.protocol === "https:"
+            ? window.location.origin + window.location.pathname
+            : "https://YOUR-HOST-URL/";
+        const base = (inHost.value.trim() || fallbackBase).replace(/#.*$/, "");
+        const p = new URLSearchParams();
+        if (inSsid.value.trim()) p.set("s", inSsid.value.trim());
+        if (inPass.value) p.set("p", inPass.value);
+        if (inAvoid.value.trim()) p.set("avoid", inAvoid.value.trim());
+        const hash = p.toString();
+        return hash ? base + "#" + hash : base;
+      }
+
+      function updateGenerator() {
+        const url = buildTagUrl();
+        urlOut.textContent = url;
+        const bytes = new TextEncoder().encode(url).length;
+        byteCount.textContent = bytes + " bytes (NTAG215 holds 504 bytes)";
+        if (inSsid.value.trim()) {
+          previewLink.href = "#" + url.split("#")[1];
+          previewLink.classList.remove("hidden");
+        } else {
+          previewLink.classList.add("hidden");
+        }
+      }
+
+      [inHost, inSsid, inPass, inAvoid].forEach((el) => el.addEventListener("input", updateGenerator));
+
+      document.getElementById("gen-copy-btn").addEventListener("click", () => {
+        const url = buildTagUrl();
+        const btn = document.getElementById("gen-copy-btn");
+        copyText(url).then(() => {
+          btn.classList.add("copied");
+          btn.textContent = "Tag URL Copied!";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = "Copy NFC Tag URL";
+          }, 2000);
+        });
+      });
+
+      window.addEventListener("hashchange", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
